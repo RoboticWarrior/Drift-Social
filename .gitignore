@@ -1,11 +1,6 @@
 node_modules/
 frontend/dist/
-backend/data/
-backend/uploads/
-__pycache__/
-*.pyc
+serverless/.wrangler/
+serverless/deploy/
 .env
 .DS_Store
-
-# docker compose bind mount for VM deploys
-/data/

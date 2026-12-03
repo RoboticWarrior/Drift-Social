@@ -1,0 +1,15 @@
+{
+  "name": "drift-serverless",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Workers API for drift: D1 + R2, serving the built React app",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "build": "bash build.sh",
+    "bundle": "wrangler deploy --dry-run --outdir deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.160.1"
+  }
+}

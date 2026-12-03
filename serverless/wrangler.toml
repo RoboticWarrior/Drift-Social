@@ -1,0 +1,23 @@
+# wrangler.toml — local development config for the Workers port.
+#
+# `npx wrangler dev` runs the worker against local D1 and R2 emulation, so no
+# login or Cloudflare account is needed. Deployment happens through Freebuff
+# Sites (see ./build.sh and ./deploy/manifest.json), not `wrangler deploy`.
+
+name = "drift-serverless"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "../frontend/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "drift-local"
+database_id = "00000000-0000-4000-8000-000000000000"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "drift-local"

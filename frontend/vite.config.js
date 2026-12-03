@@ -1,8 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// The dev server proxies API and media requests to the Flask process so the
-// browser only ever talks to one origin (no CORS, cookies work normally).
+// The dev server proxies API and media requests to the Worker (`npm run dev`
+// in serverless/) so the browser only ever talks to one origin.
 export default defineConfig({
   plugins: [react()],
   server: {
@@ -10,8 +10,8 @@ export default defineConfig({
     port: 3000,
     strictPort: true,
     proxy: {
-      "/api": { target: "http://127.0.0.1:5000" },
-      "/media": { target: "http://127.0.0.1:5000" },
+      "/api": { target: "http://127.0.0.1:8787" },
+      "/media": { target: "http://127.0.0.1:8787" },
     },
   },
   build: {
