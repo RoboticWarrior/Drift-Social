@@ -1,16 +1,12 @@
 /**
- * drift — Cloudflare Workers port of the Flask API (backend/app.py).
+ * drift — the API and static-asset server, running on Cloudflare Workers.
  *
- * The Python backend stays the canonical implementation for the Docker/Fly/VM
- * deploys. This file exists so the same app can run on Freebuff Sites, where
- * there is no container and no disk: D1 holds the SQLite tables, R2 holds the
- * uploaded media, and the built React app is served from static assets.
+ * D1 holds the posts, media rows and likes; R2 holds the uploaded media; the
+ * built React app is served from static assets. Nothing touches a disk, so the
+ * demo feed is seeded from bundled assets into D1 + R2 on the first request.
  *
- * Differences from the Flask version:
- *   - 10 MB per file instead of 25 MB (Workers have 128 MB of memory and parse
- *     the whole multipart body before we see it).
- *   - Nothing is written to disk; the demo feed is seeded from bundled assets
- *     into D1 + R2 on the first request.
+ * Uploads are capped at 10 MB per file: a Worker parses the whole multipart
+ * body in memory before the handler sees it.
  */
 
 import seed from "../seed.json";
